@@ -1,0 +1,43 @@
+{
+  "name": "vscode-file-test-adapter",
+  "displayName": "File Test Adapter",
+  "description": "Discover and run files as tests using VS Code's native Testing API.",
+  "version": "0.1.0",
+  "publisher": "local-development",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Testing"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.2"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "File Test Adapter",
+      "properties": {
+        "fileTestAdapter.patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Glob patterns, relative to each workspace folder, identifying test files."
+        },
+        "fileTestAdapter.interpreter": {
+          "type": "string",
+          "default": "",
+          "description": "Optional executable used to run every matching file. When empty, files are executed directly."
+        }
+      }
+    }
+  }
+}
